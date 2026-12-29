@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "KYB Sanctions, EU VIES VAT & GLEIF LEI Output",
+  "description": "Structured sanctions screening, EU VIES VAT validation, and GLEIF LEI lookup results stored in the default dataset.",
+  "properties": {
+    "complianceResults": {
+      "type": "string",
+      "title": "KYB Compliance Verification Results",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}
