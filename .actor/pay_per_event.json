@@ -1,0 +1,22 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Base initialization charge when running in batch mode.",
+    "eventPriceUsd": 0.0005
+  },
+  "vat-validation": {
+    "eventTitle": "EU VIES VAT validation",
+    "eventDescription": "Per format- and checksum-valid EU VAT verified against VIES or cache. Invalid-format/checksum VATs, formatOnly checks, and uncached UPSTREAM_UNAVAILABLE responses are NOT billed.",
+    "eventPriceUsd": 0.002
+  },
+  "sanctions-screen": {
+    "eventTitle": "Public-domain sanctions screen",
+    "eventDescription": "Per entity or person screened against live official OFAC SDN, US CSL, UN SC, and UK OFSI lists. Blocked (HTTP 503) fixture-mode requests are NOT billed.",
+    "eventPriceUsd": 0.003
+  },
+  "lei-lookup": {
+    "eventTitle": "GLEIF LEI lookup",
+    "eventDescription": "Per ISO 17442 checksum-valid LEI resolved via GLEIF or cache. Invalid-format/checksum LEIs and uncached UPSTREAM_UNAVAILABLE responses are NOT billed.",
+    "eventPriceUsd": 0.002
+  }
+}

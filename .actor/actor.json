@@ -1,0 +1,53 @@
+{
+  "actorSpecification": 1,
+  "name": "kyb-sanctions-vies-api",
+  "title": "KYB Sanctions, EU VIES VAT & GLEIF LEI Compliance API",
+  "description": "Resilient EU VIES VAT validation (all 27 EU + XI), public-domain OFAC/US-CSL/UN/UK-OFSI sanctions screening, and GLEIF LEI verification.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "usesStandbyMode": true,
+  "webServerMcpu": 256,
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "schemaVersion": 1,
+      "title": "KYB Compliance Verification Results",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "checkType",
+              "input",
+              "entityName",
+              "status",
+              "matchCount",
+              "stale",
+              "reason",
+              "source",
+              "checkedAt"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "checkType": { "label": "Check Type", "format": "text" },
+              "input": { "label": "Input", "format": "text" },
+              "entityName": { "label": "Entity Name", "format": "text" },
+              "status": { "label": "Status", "format": "text" },
+              "matchCount": { "label": "Sanctions Matches", "format": "number" },
+              "stale": { "label": "Stale Cache", "format": "boolean" },
+              "reason": { "label": "Details / Reason", "format": "text" },
+              "source": { "label": "Source", "format": "text" },
+              "checkedAt": { "label": "Checked At", "format": "date" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

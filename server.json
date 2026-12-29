@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.vcorp-dev/kyb-sanctions-vies-api",
+  "description": "Resilient EU VIES VAT validator, public-domain OFAC/UN/UK sanctions screener, and GLEIF LEI lookup.",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@vcorp-dev/kyb-sanctions-vies-api",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "KYB_DATA_DIR",
+          "description": "Optional directory path for SQLite cache and synced sanctions index.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://grant-mckinsey--kyb-sanctions-vies-api.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <APIFY_TOKEN> for authenticated Apify Standby MCP requests.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "list": "OFAC_SDN",
+    "sourceId": "OFAC-7142",
+    "entityType": "individual",
+    "name": "Viktor Anatolyevich Bout",
+    "aliases": [
+      "Victor Bout",
+      "Viktor But",
+      "Borisov, Vadim",
+      "Виктор Анатольевич Бут"
+    ],
+    "programs": ["LIBERIA", "SDNTK"],
+    "countries": ["RU", "TJ"],
+    "dobs": ["1967-01-13"],
+    "lastUpdated": "2026-12-01"
+  },
+  {
+    "list": "OFAC_SDN",
+    "sourceId": "OFAC-15036",
+    "entityType": "entity",
+    "name": "Mahan Air",
+    "aliases": [
+      "Mahan Airlines",
+      "Mahan Air Services Co."
+    ],
+    "programs": ["SDGT", "IFSR", "IRAN"],
+    "countries": ["IR"],
+    "dobs": [],
+    "lastUpdated": "2026-12-01"
+  },
+  {
+    "list": "OFAC_SDN",
+    "sourceId": "OFAC-29411",
+    "entityType": "entity",
+    "name": "Lazarus Group",
+    "aliases": [
+      "Hidden Cobra",
+      "Guardians of Peace",
+      "ZINC",
+      "APT38"
+    ],
+    "programs": ["DPRK3", "CYBER2"],
+    "countries": ["KP"],
+    "dobs": [],
+    "lastUpdated": "2026-12-01"
+  },
+  {
+    "list": "US_CSL",
+    "sourceId": "CSL-EL-44021",
+    "entityType": "entity",
+    "name": "Huawei Technologies Co., Ltd.",
+    "aliases": [
+      "Huawei Tech",
+      "Huawei Technologies Company Limited"
+    ],
+    "programs": ["BIS Entity List (EL)"],
+    "countries": ["CN"],
+    "dobs": [],
+    "lastUpdated": "2026-12-01"
+  },
+  {
+    "list": "UN_SC",
+    "sourceId": "UN-6908555",
+    "entityType": "entity",
+    "name": "Korea Mining Development Trading Corporation",
+    "aliases": [
+      "KOMID",
+      "Changgwang Sinyong Corporation",
+      "External Technology General Corporation"
+    ],
+    "programs": ["DPRK", "KPe.001"],
+    "countries": ["KP"],
+    "dobs": [],
+    "lastUpdated": "2026-12-01"
+  },
+  {
+    "list": "UN_SC",
+    "sourceId": "UN-2991002",
+    "entityType": "individual",
+    "name": "Sirajuddin Jallaloudine Haqqani",
+    "aliases": [
+      "Siraj Haqqani",
+      "Khalifa",
+      "Sarajuddin Haqqani"
+    ],
+    "programs": ["Taliban", "TAi.144"],
+    "countries": ["AF", "PK"],
+    "dobs": ["1973", "1979"],
+    "lastUpdated": "2026-12-01"
+  },
+  {
+    "list": "UK_OFSI",
+    "sourceId": "OFSI-14198",
+    "entityType": "entity",
+    "name": "Sberbank of Russia",
+    "aliases": [
+      "Public Joint Stock Company Sberbank",
+      "PAO Sberbank",
+      "Сбербанк России"
+    ],
+    "programs": ["Russia (Sanctions) (EU Exit) Regulations 2019"],
+    "countries": ["RU"],
+    "dobs": [],
+    "lastUpdated": "2026-12-01"
+  },
+  {
+    "list": "UK_OFSI",
+    "sourceId": "OFSI-15402",
+    "entityType": "individual",
+    "name": "Yevgeny Viktorovich Prigozhin",
+    "aliases": [
+      "Evgeny Prigozhin",
+      "Eugene Prigozhin",
+      "Евгений Викторович Пригожин"
+    ],
+    "programs": ["Russia (Sanctions) (EU Exit) Regulations 2019", "Libya"],
+    "countries": ["RU"],
+    "dobs": ["1961-06-01"],
+    "lastUpdated": "2026-12-01"
+  }
+]

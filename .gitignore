@@ -1,0 +1,10 @@
+node_modules/
+.env
+data/live/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+apify_storage/
+storage/
+.DS_Store

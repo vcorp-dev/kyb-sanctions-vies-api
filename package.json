@@ -1,0 +1,55 @@
+{
+  "name": "@vcorp-dev/kyb-sanctions-vies-api",
+  "version": "1.0.0",
+  "description": "Resilient KYB, public-domain sanctions screening, EU VIES VAT validation, and GLEIF LEI lookup API, MCP server, and Apify PPE Actor.",
+  "mcpName": "io.github.vcorp-dev/kyb-sanctions-vies-api",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "kyb-sanctions-vies-api": "src/mcp/stdio.js",
+    "kyb-mcp": "src/mcp/stdio.js",
+    "kyb-server": "src/http/server.js"
+  },
+  "files": [
+    "src/",
+    "data/fixtures/",
+    "server.json",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vcorp-dev/kyb-sanctions-vies-api.git"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/http/server.js",
+    "start:actor": "node src/actor/main.js",
+    "mcp": "node src/mcp/stdio.js",
+    "sync:sanctions": "node src/sanctions/sync.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "kyb",
+    "sanctions",
+    "ofac",
+    "vies",
+    "eu-vat",
+    "gleif",
+    "lei",
+    "compliance",
+    "mcp",
+    "apify"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "apify": "^3.4.2",
+    "fast-xml-parser": "^5.2.3",
+    "zod": "^3.24.4"
+  }
+}

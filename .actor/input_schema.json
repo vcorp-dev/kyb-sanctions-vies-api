@@ -1,0 +1,51 @@
+{
+  "title": "KYB Sanctions, EU VIES VAT & GLEIF LEI Input",
+  "description": "Batch verify EU VAT numbers, screen entities against public-domain government sanctions lists (OFAC, US CSL, UN SC, UK OFSI), and look up GLEIF LEI records.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "vatNumbers": {
+      "title": "EU VAT Numbers",
+      "type": "array",
+      "description": "List of EU VAT numbers (with 2-letter country prefix, e.g. DE811569869, XI333289454) to validate via local checksum + resilient VIES.",
+      "editor": "stringList",
+      "prefill": ["DE811569869"],
+      "sectionCaption": "1. EU VIES VAT Validation",
+      "sectionDescription": "Pre-validated locally in <1ms across all 27 EU states + XI before querying EU VIES with 24h stale-while-revalidate caching. Invalid-format/checksum VATs are never billed."
+    },
+    "viesFormatOnly": {
+      "title": "Format-Only VAT Validation",
+      "type": "boolean",
+      "description": "If enabled, only run local country-specific regex and checksum validation without calling EU VIES (free, no vat-validation charge).",
+      "default": false
+    },
+    "sanctionsQueries": {
+      "title": "Sanctions Screening Queries",
+      "type": "array",
+      "description": "Array of plain name strings (e.g. \"Acme Trading GmbH\") or query objects supporting keys: name (required), country (ISO-2 or country name, e.g. \"RU\" or \"Russian Federation\"), dob (YYYY or YYYY-MM-DD), entityType (\"any\" | \"individual\" | \"entity\"), lists ([\"OFAC_SDN\", \"US_CSL\", \"UN_SC\", \"UK_OFSI\"]), minScore (0.5-1.0), and limit (1-100).",
+      "editor": "json",
+      "prefill": [
+        { "name": "Acme Trading GmbH", "country": "DE" }
+      ],
+      "sectionCaption": "2. Public-Domain Sanctions Screening",
+      "sectionDescription": "Fuzzy trigram + Jaro-Winkler screening across 100% public-domain government lists (zero OpenSanctions CC-BY-NC data)."
+    },
+    "sanctionsMinScore": {
+      "title": "Default Minimum Match Score (0.5 - 1.0)",
+      "type": "number",
+      "description": "Default fuzzy match threshold between 0.50 and 1.00 when not overridden per query object. Higher values reduce false positives.",
+      "default": 0.78,
+      "minimum": 0.5,
+      "maximum": 1.0
+    },
+    "leiCodes": {
+      "title": "GLEIF LEI Codes",
+      "type": "array",
+      "description": "List of 20-character ISO 17442 Legal Entity Identifiers (LEI) to validate and resolve via the official GLEIF API.",
+      "editor": "stringList",
+      "prefill": ["5493006MHB84DD0ZWV18"],
+      "sectionCaption": "3. GLEIF LEI Lookup",
+      "sectionDescription": "Local ISO 17442 mod-97 checksum validation + cached lookup against api.gleif.org. Invalid-checksum LEIs are never billed."
+    }
+  }
+}
