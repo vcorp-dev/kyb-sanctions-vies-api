@@ -22,15 +22,12 @@ export function createChargeController(chargeFn = (opts) => Actor.charge(opts)) 
       }
       try {
         const res = await chargeFn({ eventName, count });
-        const limitHit = Boolean(
-          res?.eventChargeLimitReached ||
-            (typeof res?.chargedCount === 'number' && res.chargedCount < count),
-        );
+        const limitHit = Boolean(res?.eventChargeLimitReached);
         if (limitHit) {
           chargeLimitReached = true;
           return { chargeLimitReached: true, chargedCount: res?.chargedCount ?? 0 };
         }
-        return { chargeLimitReached: false, chargedCount: res?.chargedCount ?? count };
+        return { chargeLimitReached: false, chargedCount: res?.chargedCount || count };
       } catch (err) {
         if (process.env.APIFY_IS_AT_HOME === '1') {
           throw err;
